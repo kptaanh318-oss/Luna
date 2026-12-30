@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17152d">
+<title>Privacy Quest — Luna: Trinket Match</title>
+<style>
+:root{
+  --bg:#111022;--panel:#1d1a39;--panel2:#252149;--ink:#f7f4ff;--muted:#b9b4d7;
+  --pink:#ff77b7;--violet:#a78bfa;--cyan:#7de7e0;--gold:#ffd477;--line:#39345e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 12% 4%,#382451 0,transparent 28%),radial-gradient(circle at 90% 20%,#193b50 0,transparent 25%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.shell{width:min(1120px,calc(100% - 32px));margin:auto}
+header{padding:22px 0 12px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.02em}
+.logo{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,var(--pink),var(--violet));box-shadow:0 8px 28px #ff77b744;font-size:24px}
+.pill{border:1px solid #6d5d91;background:#292344;color:#e5dcff;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:750}
+.hero{padding:58px 0 40px;display:grid;grid-template-columns:1.35fr .65fr;gap:28px;align-items:center}
+.eyebrow{color:var(--cyan);font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.04;margin:12px 0 18px;letter-spacing:-.045em}
+.gradient{background:linear-gradient(90deg,var(--pink),#c7a4ff,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:17px;max-width:650px}
+.hero-card{position:relative;min-height:220px;border:1px solid #66538b;border-radius:26px;background:linear-gradient(145deg,#30234f,#1a2443);padding:24px;overflow:hidden;box-shadow:0 18px 50px #0005}
+.hero-card:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ff77b733;right:-55px;top:-60px;filter:blur(2px)}
+.gem{font-size:56px;filter:drop-shadow(0 8px 18px #ff77b766)}
+.hero-card h3{margin:8px 0 3px;font-size:21px}.hero-card p{color:var(--muted);margin:0;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 34px}
+.stat{background:#1b1933;border:1px solid var(--line);border-radius:16px;padding:15px}
+.stat strong{display:block;color:var(--gold);font-size:19px}.stat span{font-size:12px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:245px 1fr;gap:22px;align-items:start}
+nav{position:sticky;top:16px;background:#1b1933;border:1px solid var(--line);border-radius:20px;padding:16px}
+nav h3{margin:2px 8px 10px;font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+nav a{display:block;padding:9px 11px;border-radius:10px;color:#ded9f3;font-size:13px}
+nav a:hover{background:#30294f;text-decoration:none;color:white}
+main{min-width:0}
+.section{background:linear-gradient(145deg,#211e40,#19172f);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:16px;scroll-margin-top:20px}
+.section-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:13px;background:#3a2b56;font-size:20px}
+h2{font-size:21px;margin:0;letter-spacing:-.02em}
+h3{font-size:16px;margin:18px 0 7px;color:#f8d8ec}
+p{margin:8px 0;color:#d2cee5}
+ul{padding-left:21px;color:#d2cee5;margin:8px 0}
+li{padding:3px 0}
+.callout{border-left:3px solid var(--cyan);background:#172c39;padding:13px 15px;border-radius:0 12px 12px 0;margin:14px 0;color:#d9f8f5}
+.email{display:inline-block;background:#302448;border:1px solid #6d4d78;border-radius:9px;padding:5px 9px;font-weight:700;overflow-wrap:anywhere}
+footer{text-align:center;color:#938eaf;font-size:12px;padding:28px 0 45px}
+footer b{color:var(--pink)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-card{min-height:170px}.layout{grid-template-columns:1fr}nav{position:static}.stats{grid-template-columns:1fr 1fr}.section{padding:19px}}
+@media(max-width:420px){.stats{grid-template-columns:1fr}.topbar{align-items:flex-start}.pill{max-width:145px;text-align:center}}
+</style>
+</head>
+<body>
+<header class="shell">
+  <div class="topbar">
+    <div class="brand"><div class="logo">✦</div><div>LUNA <span style="color:var(--pink)">/</span> PRIVACY QUEST</div></div>
+    <div class="pill">PLAYER INFO · v2026.12</div>
+  </div>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Your data · Your choices · Your control</div>
+      <h1>Privacy is part<br>of the <span class="gradient">adventure.</span></h1>
+      <p class="lead">Welcome, player. This guide explains how Luna: Trinket Match collects, uses, stores, and protects information when you play. Explore each chapter to learn about your data and your privacy choices.</p>
+    </div>
+    <div class="hero-card">
+      <div class="gem">💎</div>
+      <h3>Your privacy crystal</h3>
+      <p>Know what is collected. Understand your choices. Stay in control of your journey.</p>
+    </div>
+  </section>
+  <div class="stats">
+    <div class="stat"><strong>16+</strong><span>Intended age</span></div>
+    <div class="stat"><strong>24 months</strong><span>Maximum routine retention for automatic data</span></div>
+    <div class="stat"><strong>Dec 29, 2026</strong><span>Policy effective date</span></div>
+  </div>
+</header>
+
+<div class="shell layout">
+<nav aria-label="Privacy policy chapters">
+  <h3>Quest map</h3>
+  <a href="#collection">01 · Data collection</a>
+  <a href="#tracking">02 · Cookies & tracking</a>
+  <a href="#rights">03 · Your rights</a>
+  <a href="#sharing">04 · Third-party access</a>
+  <a href="#transfers">05 · International transfers</a>
+  <a href="#optout">06 · Opt out & deletion</a>
+  <a href="#retention">07 · Data retention</a>
+  <a href="#children">08 · Children</a>
+  <a href="#security">09 · Security</a>
+  <a href="#changes">10 · Policy updates</a>
+  <a href="#consent">11 · Consent</a>
+  <a href="#contact">12 · Contact</a>
+</nav>
+
+<main>
+<section class="section" id="collection">
+ <div class="section-head"><div class="icon">📜</div><h2>01. Information collection and use</h2></div>
+ <p>This privacy policy applies to the <b>Luna: Trinket Match</b> app for mobile devices, together with related services operated by <b>KuokKounde</b> (the “Application”). KuokKounde is referred to as the “Service Provider.”</p>
+ <p>The Application collects information when you download and use it. This may include:</p>
+ <ul><li>Your device’s Internet Protocol (IP) address.</li><li>The pages of the Application you visit, and the time, date, and duration of your visits.</li><li>The time spent in the Application.</li><li>The mobile operating system you use.</li></ul>
+ <p>For a better experience, the Service Provider may require certain personally identifiable information. Information requested will be retained and used as described in this policy.</p>
+ <p>The Service Provider may use information you provide to send important information, required notices, and, where permitted by law, marketing communications.</p>
+</section>
+
+<section class="section" id="tracking">
+ <div class="section-head"><div class="icon">🧭</div><h2>02. Cookies and tracking technologies</h2></div>
+ <p>The Application or its third-party SDKs may use cookies, SDKs, pixels, and similar technologies to support functionality, analytics, or service delivery.</p>
+ <div class="callout">Where required by applicable law, the Service Provider will obtain consent before using non-essential tracking technologies.</div>
+</section>
+
+<section class="section" id="rights">
+ <div class="section-head"><div class="icon">🗝️</div><h2>03. Your privacy rights</h2></div>
+ <p>You may request access to, correction of, or deletion of personal data held by the Service Provider. You may also withdraw consent where processing is based on consent.</p>
+ <h3>California residents · CCPA/CPRA</h3>
+ <p>If you are a California resident, you have the right to know what personal information is collected, request deletion, opt out of the sale or sharing of personal information, and receive non-discriminatory treatment for exercising these rights.</p>
+ <p>To exercise these rights, contact: <a class="email" href="mailto:knquatchuning318@gmail.com">knquatchuning318@gmail.com</a></p>
+</section>
+
+<section class="section" id="sharing">
+ <div class="section-head"><div class="icon">🤝</div><h2>04. Third-party access</h2></div>
+ <p>Only aggregated, anonymized data is periodically transmitted to external services to help the Service Provider improve the Application and its services. The Service Provider may share information with third parties as described in this policy.</p>
+ <p>The Application uses third-party services that have their own privacy policies. The policy identifies:</p>
+ <ul><li>Google Play Services</li></ul>
+ <p>The Service Provider may disclose user-provided and automatically collected information:</p>
+ <ul><li>When required by law, such as to comply with a subpoena or similar legal process.</li><li>When disclosure is believed in good faith to be necessary to protect rights or safety, investigate fraud, or respond to a government request.</li><li>To trusted service providers working on its behalf, where they have no independent use of the disclosed information and have agreed to follow this privacy statement.</li></ul>
+</section>
+
+<section class="section" id="transfers">
+ <div class="section-head"><div class="icon">🌍</div><h2>05. International data transfers</h2></div>
+ <p>The Service Provider or its third-party service providers may transfer personal data to countries outside your country of residence, including outside the European Economic Area (EEA).</p>
+ <p>Where safeguards are required by applicable law, the Service Provider will use appropriate mechanisms, which may include:</p>
+ <ul><li>Standard Contractual Clauses (SCCs) approved by the European Commission.</li><li>Adequacy decisions or other legally recognized transfer mechanisms.</li><li>Your consent, where required and legally permitted.</li></ul>
+ <p>Data protection laws may differ between countries. Where required by law, appropriate safeguards will be applied and any required consent obtained.</p>
+</section>
+
+<section class="section" id="optout">
+ <div class="section-head"><div class="icon">🚪</div><h2>06. Opt-out rights and deletion requests</h2></div>
+ <p>You can stop further collection of information from your mobile device by uninstalling the Application. Uninstalling stops the Application from collecting data from your device, but does not automatically delete information already transmitted to the Service Provider or third parties.</p>
+ <div class="callout">To request deletion of personal data, withdraw consent, or exercise your rights, email <a href="mailto:knquatchuning318@gmail.com">knquatchuning318@gmail.com</a>.</div>
+</section>
+
+<section class="section" id="retention">
+ <div class="section-head"><div class="icon">⏳</div><h2>07. Data retention policy</h2></div>
+ <p>The Service Provider retains personal data based on necessity for the stated purposes:</p>
+ <ul><li><b>User-provided data:</b> for the duration of your use of the Application plus 12 months, unless longer retention is required by law.</li><li><b>Automatically collected data:</b> up to 24 months from collection, unless longer retention is required for legal compliance.</li><li><b>Aggregated and anonymized data:</b> indefinitely, as it no longer identifies you.</li><li><b>Data required for legal compliance:</b> for as long as required by applicable law.</li></ul>
+ <p>You may request deletion, subject to legal obligations to retain data. Some user-provided data may be required for the Application to function properly. For deletion of data submitted through the Application, contact <a href="mailto:knquatchuning318@gmail.com">knquatchuning318@gmail.com</a>.</p>
+</section>
+
+<section class="section" id="children">
+ <div class="section-head"><div class="icon">🧒</div><h2>08. Children</h2></div>
+ <p>The Application is not intended for children under 16 years of age, or a higher age where required by applicable law. The Service Provider does not knowingly solicit data from children or market the Application to them.</p>
+ <p>Where parental or guardian consent is required by law, the Application is not intended for use without that consent. If the Service Provider discovers that a child has provided personal information in violation of applicable law, it will immediately delete that information from its servers.</p>
+ <p>Parents or guardians who believe a child has provided personal information should contact <a href="mailto:knquatchuning318@gmail.com">knquatchuning318@gmail.com</a>.</p>
+</section>
+
+<section class="section" id="security">
+ <div class="section-head"><div class="icon">🛡️</div><h2>09. Security and data breach notification</h2></div>
+ <p>The Service Provider is concerned with safeguarding the confidentiality of your information and provides physical, electronic, and procedural safeguards to protect information it processes and maintains.</p>
+ <p>If a data breach affects your personal data, the Service Provider will notify you in accordance with applicable legal requirements, including, where required, information about the nature of the breach and the steps being taken to address it.</p>
+</section>
+
+<section class="section" id="changes">
+ <div class="section-head"><div class="icon">🔄</div><h2>10. Changes to this policy</h2></div>
+ <p>The Service Provider may update this Privacy Policy from time to time. Material changes will be notified by posting the updated policy with an effective date. Where required by law, consent will be sought before material changes take effect.</p>
+ <p>Previous versions will be maintained and made available upon request by contacting <a href="mailto:knquatchuning318@gmail.com">knquatchuning318@gmail.com</a>.</p>
+</section>
+
+<section class="section" id="consent">
+ <div class="section-head"><div class="icon">✅</div><h2>11. Your consent</h2></div>
+ <p>Where processing is based on consent, you provide consent by affirmatively opting in to the relevant feature or action. You may withdraw consent at any time. Withdrawal does not affect processing carried out before withdrawal.</p>
+ <p>Processing based on other lawful bases is carried out as described in this policy.</p>
+</section>
+
+<section class="section" id="contact">
+ <div class="section-head"><div class="icon">✉️</div><h2>12. Contact the Service Provider</h2></div>
+ <p>If you have questions about privacy while using the Application or its practices, contact the Service Provider:</p>
+ <p><a class="email" href="mailto:knquatchuning318@gmail.com">knquatchuning318@gmail.com</a></p>
+ <div class="callout">Policy effective date: <b>December 29, 2026</b>.</div>
+</section>
+</main>
+</div>
+<footer class="shell">✦ <b>Luna: Trinket Match</b> · Privacy Quest · KuokKounde<br>Made to make the policy easier to explore. The policy text is presented for information.</footer>
+</body>
+</html>
